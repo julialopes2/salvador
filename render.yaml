@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: salvador-connect
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build:public
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: MERCADO_PAGO_MODE
+        value: disabled
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: MERCADO_PAGO_ACCESS_TOKEN
+        sync: false

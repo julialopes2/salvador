@@ -1,0 +1,44 @@
+# Salvador Connect — atualização v2 (06/12/2026)
+
+Este pacote é construído sobre o ZIP original + patches IA, pagamento e turismo enviados na conversa. Não é uma cópia das alterações feitas localmente após esses patches; use o patch incremental para preservar essas alterações. Não contém `.env`, credenciais, base bruta ou fotos não revisadas. A integração Mercado Pago permanece em TESTE, com aprovação ainda não validada. Não publique como produto pago antes de concluir o pagamento de produção, webhooks e auditoria.
+
+## Instalação (projeto atual)
+1. No Supabase SQL Editor execute `scripts/salvador_connect_v2.sql` (ou o SQL separado). Requer as migrações anteriores já aplicadas. Não apaga pagamentos, perfis ou roteiros. Insere os 50 locais, reutilizando 7 UUIDs do catálogo anterior; os 4 registros extras (2 restaurantes + 2 pontos de apoio) permanecem. Os campos novos são opcionais.
+2. Pare o Vite (Ctrl+C), faça backup de `src`, `scripts`, `public`, `.gitignore` conforme existirem. Descompacte o ZIP incremental na pasta interna que contém `package.json` e `.env.local`. O arquivo `.gitignore` foi reforçado; revise caso tenha regras adicionais. Não substitua `.env.local`.
+3. `npm.cmd install --no-save exceljs` (somente se for importar a planilha XLSX; Leaflet já foi instalado na etapa anterior). Se Leaflet ainda não estiver instalado: `npm.cmd install leaflet@1.9.4` e `npm.cmd install -D @types/leaflet@1.9.16`.
+4. `node --env-file=.env.local .\node_modules\vite\bin\vite.js dev`
+5. Abra o endereço exibido pelo Vite; teste `/mapa`, `/explorar`, `/comunidade`. A rota é regenerada pelo plugin TanStack na inicialização.
+
+## Ocorrências oficiais — fontes e importação
+O dicionário oficial da SSP-BA (pág. 7–8, https://www.ba.gov.br/ssp/informacoes-criminais-0) documenta hora e bairro para microdados de mortes violentas e de veículos, incluindo logradouro neste último. As fontes completas de 2025 foram localizadas; não conseguimos obter os arquivos binários neste ambiente. Não foram inventadas contagens. Baixe no navegador a partir das páginas oficiais:
+- Veículos: https://www.ba.gov.br/ssp/node/85614 (05_MICRODADOS_VEICULOS_2025.xlsx).
+- Mortes violentas: https://www.ba.gov.br/ssp/node/85610 (01_MORTES_VIOLENTAS_ESTADO_MICRODADOS.csv).
+
+Na pasta interna do projeto:
+```
+node --env-file=.env.local scripts/importar-ocorrencias.mjs veiculos "$HOME\Downloads\05_MICRODADOS_VEICULOS_2025.xlsx"
+node --env-file=.env.local scripts/importar-ocorrencias.mjs mortes_violentas "$HOME\Downloads\01_MORTES_VIOLENTAS_ESTADO_MICRODADOS.csv"
+```
+Confira os cabeçalhos, a lista de naturezas, as contagens e os relatórios `dados/*-agregado.json`. O importador pressupõe que cada linha é um registro da base e não deduplica por data/hora (eventos distintos podem coincidir); confira a unidade e eventuais linhas repetidas com a documentação antes de publicar. Se a planilha tiver várias abas de dados, exporte a aba correta como CSV e passe seu caminho. Se os nomes de colunas diferirem, não force a importação: ajuste o dicionário de cabeçalhos. Não use a base se tiver datas fora de 2025 ou ano ilegível. Depois de revisar repita os mesmos comandos acrescentando `--aplicar`. Isso substitui atomicamente o agregado da fonte/ano, não as tabelas originais. Dados brutos não são enviados. O `.gitignore` exclui `dados/`; mantenha as bases brutas fora do repositório.
+
+Método: 0–5:59 madrugada, 6–11:59 manhã, 12–17:59 tarde, 18–23:59 noite (horário local conforme base). Contagem de registros por bairro e categoria de fonte (não necessariamente ocorrências distintas: a base de mortes violentas pode representar vítimas). Os bairros são comparados por texto normalizado, não por interpolação geográfica; sem equivalência exata, sem dado. Os locais usam as referências de região da lista do grupo; validar individualmente equivalência com o bairro da SSP antes de interpretar. Concentração relativa = registros do período / registros com horário conhecido no mesmo bairro e fonte. Classificação heurística (não é classificação SSP): menor até 15%; intermediária acima de 15% e abaixo de 35%; maior a partir de 35%. Só classificar com >=20 registros e <=20% horários ausentes. Ausência de bairro não é zero; zero dentro de bairro presente é zero observado na base, não ausência de risco. Sem denominador de fluxo de turistas, não estimar probabilidade. Veículos não representam roubos a pedestres; mortes violentas não representam todos os delitos. Não misturar relatos comunitários com estatística oficial. A SSP publica outros delitos de forma agregada, sem microdados de transeuntes identificados nas fontes consultadas.
+
+Para obter dados adicionais, solicite à Ouvidoria/LAI (https://www.ouvidoria.ba.gov.br/) contagens agregadas de furtos, roubos a transeunte, estelionato e extorsão por bairro ou entorno turístico e faixa de seis horas, mês, ano e natureza, 2025–2026, sem identificação pessoal; solicite dicionário e cobertura. Não publique valores estimados como oficiais.
+
+## Fotografias e pontos no mapa
+```
+node --env-file=.env.local scripts/fotos.mjs
+```
+Busca candidatas de licença livre via Wikipedia/Wikimedia Commons, metadados de crédito/licença e coordenadas candidatas. Não é download de fotos já verificadas. Abra `dados/fotos-revisao.html` no navegador; confira cada foto, licença e localização, marque apenas as corretas e baixe `fotos-revisao.json` substituindo o arquivo em `dados`. Execute:
+```
+node --env-file=.env.local scripts/fotos.mjs --aplicar
+```
+As imagens revisadas são baixadas para `public/photos`, com crédito, licença e fonte gravados no banco; inclua a pasta no deploy. Coordenadas aprovadas são publicadas e exibidas no mapa, mesmo sem imagem. Não há garantia de candidata para todos os 50 pontos; se não houver, acrescente foto própria ou arquivo Commons licenciado ao manifesto e revise. Nenhuma foto sem confirmação será exibida. A página inicial usa as fotos cadastradas, em vez dos antigos links do Lovable. A lista de turismo vem do usuário com referências gerais do portal https://www.salvadordabahia.com/; endereços são regiões, não endereços precisos. O guia municipal https://www.salvadordabahia.com/eventos/parques-de-salvador/ lista Pituaçu e São Bartolomeu como fechados; confirme reabertura antes de recomendar visita. Horários, preços e credenciamentos não foram inventados.
+
+## Comunidade
+Acesse `/comunidade`. Login necessário para consultar ou publicar. Temas/subtemas, preferências, feed ordenado, comentários e respostas, curtidas em publicações, salvos, seguir, notificações de resposta ao post, apelidos, anonimato, denúncias, bloqueio e fila de moderação. O Realtime usa apenas sinal sem conteúdo privado; refaz consulta autorizada e tem polling a cada 15 s. Dados privados não são expostos por leitura direta; RPCs filtram por usuário. Todas as mensagens aguardam aprovação humana; filtro básico de links/contatos e limitação de ações/publicações, não um classificador completo de linguagem ofensiva. Moderação humana é indispensável. Não há mensagens privadas, enquetes, upload de fotos em posts, geolocalização social ou grupos privados neste MVP. O feed usa 40 pontos para interesse, 25 para recência, até 15 para curtidas e 15 para seguir; sem localização. O peso máximo é 95, não uma probabilidade. Acesso à comunidade é gratuito.
+
+Para moderar, execute `scripts/MODERADOR.sql` no SQL Editor substituindo o e-mail pelo da conta que vai moderar. Na aba Comunidade aparecerá Moderação. Nunca conceda esta permissão a todo usuário. Teste com duas contas reais distintas: postar na A; a B não deve ver enquanto pendente; moderador aprova; a B recebe a publicação, comenta e curte; moderador aprova comentário; A recebe notificação; denúncias, bloqueios e salvos devem persistir. Teste também leitura direta de `sc_posts`, `sc_members` e `sc_reports` com cliente normal (negada). Não exponha UUID privado de autor anônimo, e não exiba dados pessoais em posts. Política de privacidade e processos de remoção/moderação devem ser definidos antes da abertura ao público.
+
+## Validação e limitações
+Foi feita análise sintática dos 113 arquivos TS/TSX, verificação Node dos importadores, teste do importador CSV com fixture fictícia (não incluída) e conferência do catálogo de 50 entradas. Não foi executada compilação completa com dependências nem SQL contra o Supabase real; nenhuma foto ou microdado oficial foi baixado no ambiente. `scripts/VALIDAR.sql` verifica estrutura e permissões administrativas, não substitui testes reais de RLS. Rode `npm.cmd run build` e `npm.cmd test`, e testes com duas contas antes de publicar. Não considerar esta versão pronta para produção até validar dados, fotos, políticas e pagamento real. No ZIP completo, se for usar do zero, instale dependências, copie seu `.env.local` local e aplique as migrações anteriores somente em banco vazio, na ordem: migracao, ia, pagamento, turismo, v2.
