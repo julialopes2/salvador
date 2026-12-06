@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';
+const file='dados/fotos-revisao.json';const blocked=new Set(["d0757562-4eca-5f9a-bf4c-a8491529ad2b", "6283a9d0-24d1-597d-8823-684d8e767ba9", "75e8fd1b-dfc1-5774-adae-dfcd56492f94", "8033c1d8-951f-5641-bf3a-307322baecc2", "f5957f93-a56e-57c5-ad44-e44895a7bc30", "3d17fa16-b511-5d28-8f7b-1c968a5008cf", "d6d089d2-7b9a-5f96-8d3c-fa8433bbf02a", "49372997-40c4-5d3e-a70c-1b125b7b966e"]);
+try{const rows=JSON.parse(await fs.readFile(file,'utf8'));for(const row of rows)if(blocked.has(row.id))row.approved=false;await fs.writeFile(file,JSON.stringify(rows,null,2));console.log('Manifesto atualizado: imagens questionáveis desmarcadas.');}catch(e){if(e.code!=='ENOENT')throw e;}

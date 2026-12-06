@@ -1,0 +1,402 @@
+[
+  {
+    "id": "5ee73ae4-f46e-5b0c-b70f-52d467fedc99",
+    "name": "Farol da Barra",
+    "region": "Barra",
+    "category": "História",
+    "wiki": "Farol da Barra (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "9e598e62-7254-5894-a6e8-c17bbb55079a",
+    "name": "Pelourinho",
+    "region": "Centro Histórico",
+    "category": "História",
+    "wiki": "Pelourinho (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "bec47a4c-abb2-5c57-85e0-46a240040f09",
+    "name": "Elevador Lacerda",
+    "region": "Comércio",
+    "category": "História",
+    "wiki": "Elevador Lacerda",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "fc66db7d-c646-5ff6-95a0-f4c7df5c7bc5",
+    "name": "Mercado Modelo",
+    "region": "Comércio",
+    "category": "História",
+    "wiki": "Mercado Modelo (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "75e8fd1b-dfc1-5774-adae-dfcd56492f94",
+    "name": "Basílica do Senhor do Bonfim",
+    "region": "Bonfim",
+    "category": "História",
+    "wiki": "Igreja de Nosso Senhor do Bonfim (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "e96267f0-7ca6-548e-ad78-c2ced73f0cfc",
+    "name": "Ponta de Humaitá",
+    "region": "Monte Serrat",
+    "category": "História",
+    "wiki": "Ponta de Humaitá",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "a7e74d98-edba-5b79-8148-6906e9e3d4fe",
+    "name": "Forte de Monte Serrat",
+    "region": "Monte Serrat",
+    "category": "História",
+    "wiki": "Forte de Nossa Senhora de Monte Serrat",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "d3c16fc1-fa7b-5f5d-af96-0cfacf2b974c",
+    "name": "Forte de Santa Maria",
+    "region": "Barra",
+    "category": "História",
+    "wiki": "Forte de Santa Maria",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "5b2a48a9-e35c-59f4-a20c-1fc3142e6114",
+    "name": "Monumento da Cruz Caída",
+    "region": "Centro Histórico",
+    "category": "História",
+    "wiki": "Cruz Caída",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "f96972bb-8430-521e-864f-4e6e1f0b690a",
+    "name": "Terreiro de Jesus",
+    "region": "Centro Histórico",
+    "category": "História",
+    "wiki": "Terreiro de Jesus",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "1e114bb1-6a39-5dc1-ae04-c5424e207ce4",
+    "name": "Praia do Porto da Barra",
+    "region": "Barra",
+    "category": "Praias",
+    "wiki": "Praia do Porto da Barra",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "ad49dbd5-a2d8-5edb-b69b-016c20d3ef89",
+    "name": "Praia do Farol da Barra",
+    "region": "Barra",
+    "category": "Praias",
+    "wiki": "Praia do Farol da Barra",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "e4aaffb6-8915-5274-acb0-b6349380d98d",
+    "name": "Praia de Ondina",
+    "region": "Ondina",
+    "category": "Praias",
+    "wiki": "Praia de Ondina",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "f5957f93-a56e-57c5-ad44-e44895a7bc30",
+    "name": "Praia da Paciência",
+    "region": "Rio Vermelho",
+    "category": "Praias",
+    "wiki": "Praia da Paciência",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "08cb3a04-1a2d-5212-8d3d-8154a884d7c5",
+    "name": "Praia de Amaralina",
+    "region": "Amaralina",
+    "category": "Praias",
+    "wiki": "Praia de Amaralina",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "f6936b29-2240-5528-b6c0-b4a8386b8f3b",
+    "name": "Praia de Itapuã",
+    "region": "Itapuã",
+    "category": "Praias",
+    "wiki": "Praia de Itapuã",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "4a1a502b-8fb3-5842-80d2-1675a37f8a62",
+    "name": "Praia de Stella Maris",
+    "region": "Stella Maris",
+    "category": "Praias",
+    "wiki": "Praia de Stella Maris",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "6a009ee8-2f89-54cb-9d1d-ca67d25157c8",
+    "name": "Praia do Flamengo",
+    "region": "Flamengo",
+    "category": "Praias",
+    "wiki": "Praia do Flamengo (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "d6d089d2-7b9a-5f96-8d3c-fa8433bbf02a",
+    "name": "Praia da Boa Viagem",
+    "region": "Boa Viagem",
+    "category": "Praias",
+    "wiki": "Praia da Boa Viagem (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "d077d36a-b1d1-5ea4-b408-a6df943fb1d7",
+    "name": "Praia da Ribeira",
+    "region": "Ribeira",
+    "category": "Praias",
+    "wiki": "Praia da Ribeira (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/praias/"
+  },
+  {
+    "id": "c492a908-d368-5845-beb1-1dc83bfd0e4a",
+    "name": "Casa do Carnaval da Bahia",
+    "region": "Centro Histórico",
+    "category": "Museus e cultura",
+    "wiki": "Casa do Carnaval da Bahia",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "04f47e66-ccff-5cb8-840f-07989be58420",
+    "name": "Cidade da Música da Bahia",
+    "region": "Comércio",
+    "category": "Museus e cultura",
+    "wiki": "Cidade da Música da Bahia",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "aff8415b-abb6-5b7f-bb4d-715037a49b70",
+    "name": "Casa das Histórias de Salvador",
+    "region": "Comércio",
+    "category": "Museus e cultura",
+    "wiki": "Casa das Histórias de Salvador",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "9b7dffd8-2f88-513c-8b9f-863df37044c6",
+    "name": "Museu de Arte Moderna da Bahia (MAM)",
+    "region": "Solar do Unhão",
+    "category": "Museus e cultura",
+    "wiki": "Museu de Arte Moderna da Bahia",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "0020898e-98fd-50e4-a4f4-8089a64948ef",
+    "name": "Casa do Rio Vermelho – Jorge Amado e Zélia Gattai",
+    "region": "Rio Vermelho",
+    "category": "Museus e cultura",
+    "wiki": "Casa do Rio Vermelho",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "081cf891-e239-588d-8ee0-ca7f74dc945a",
+    "name": "Museu Nacional da Cultura Afro-Brasileira (MUNCAB)",
+    "region": "Centro Histórico",
+    "category": "Museus e cultura",
+    "wiki": "Museu Nacional da Cultura Afro-Brasileira",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "4523a1cd-32f6-55f7-8140-c436d8ce3a9d",
+    "name": "Museu do Mar – Aleixo Belov",
+    "region": "Santo Antônio Além do Carmo",
+    "category": "Museus e cultura",
+    "wiki": "Museu do Mar Aleixo Belov",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "84e4cc8f-1368-58e0-ba9b-a11137df674a",
+    "name": "Casa do Benin",
+    "region": "Centro Histórico",
+    "category": "Museus e cultura",
+    "wiki": "Casa do Benin",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "be5a240b-cd77-5264-b9d4-7fa724f08a64",
+    "name": "Museu Carlos Costa Pinto",
+    "region": "Vitória",
+    "category": "Museus e cultura",
+    "wiki": "Museu Carlos Costa Pinto",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "3d17fa16-b511-5d28-8f7b-1c968a5008cf",
+    "name": "Galeria Mercado",
+    "region": "Comércio",
+    "category": "Museus e cultura",
+    "wiki": "Galeria Mercado",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/museus/"
+  },
+  {
+    "id": "cb1f5109-2650-5d6a-a51d-faadcd0e1281",
+    "name": "Parque da Cidade",
+    "region": "Itaigara",
+    "category": "Parques e lazer",
+    "wiki": "Parque da Cidade (Salvador)",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "24a10294-22ba-551e-8cea-f327ab8e33dd",
+    "name": "Parque Metropolitano de Pituaçu",
+    "region": "Pituaçu",
+    "category": "Parques e lazer",
+    "wiki": "Parque Metropolitano de Pituaçu",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "49372997-40c4-5d3e-a70c-1b125b7b966e",
+    "name": "Parque dos Ventos",
+    "region": "Boca do Rio",
+    "category": "Parques e lazer",
+    "wiki": "Parque dos Ventos",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "d524b7ae-31cf-5e80-96a4-c563db32da0b",
+    "name": "Parque das Dunas",
+    "region": "Flamengo",
+    "category": "Parques e lazer",
+    "wiki": "Parque das Dunas (Salvador)",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "9c6d3d37-8f9f-594c-8738-2a96f50488bc",
+    "name": "Lagoa do Abaeté",
+    "region": "Itapuã",
+    "category": "Parques e lazer",
+    "wiki": "Lagoa do Abaeté",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "7ffbff0c-8e98-5605-970b-9adf14cd5757",
+    "name": "Dique do Tororó",
+    "region": "Tororó",
+    "category": "Parques e lazer",
+    "wiki": "Dique do Tororó",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "d0757562-4eca-5f9a-bf4c-a8491529ad2b",
+    "name": "Jardim Botânico de Salvador",
+    "region": "São Marcos",
+    "category": "Parques e lazer",
+    "wiki": "Jardim Botânico de Salvador",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "6ceaad8b-7bcd-5b52-9679-7cbf08b43b16",
+    "name": "Jardim Zoológico de Salvador",
+    "region": "Ondina",
+    "category": "Parques e lazer",
+    "wiki": "Jardim Zoológico de Salvador",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "94d38f42-e168-51e6-a073-df73d370d40b",
+    "name": "Parque São Bartolomeu",
+    "region": "Subúrbio Ferroviário",
+    "category": "Parques e lazer",
+    "wiki": "Parque São Bartolomeu",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "6283a9d0-24d1-597d-8823-684d8e767ba9",
+    "name": "Parque Costa Azul",
+    "region": "Costa Azul",
+    "category": "Parques e lazer",
+    "wiki": "Parque Costa Azul",
+    "source": "https://www.salvadordabahia.com/eventos/parques-de-salvador/"
+  },
+  {
+    "id": "c2180142-3b3f-555a-8d83-5cc97e74f579",
+    "name": "Santo Antônio Além do Carmo",
+    "region": "Santo Antônio Além do Carmo",
+    "category": "Cultura e passeios",
+    "wiki": "Santo Antônio Além do Carmo",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "ffcd9f4c-8833-597b-91b2-dc7989dd8658",
+    "name": "Igreja Nossa Senhora do Rosário dos Pretos",
+    "region": "Centro Histórico",
+    "category": "Cultura e passeios",
+    "wiki": "Igreja de Nossa Senhora do Rosário dos Pretos (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "4bfc6cf2-487c-5a3f-a829-f285bbffdf55",
+    "name": "Catedral Basílica de Salvador",
+    "region": "Centro Histórico",
+    "category": "Cultura e passeios",
+    "wiki": "Catedral Basílica de Salvador",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "1f904933-68b2-57fe-bc8e-0239a90aa5c1",
+    "name": "Feira de São Joaquim",
+    "region": "Água de Meninos",
+    "category": "Cultura e passeios",
+    "wiki": "Feira de São Joaquim",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "725e98e6-83c3-5488-b1d7-00dba5bf548c",
+    "name": "Memorial Irmã Dulce",
+    "region": "Roma",
+    "category": "Cultura e passeios",
+    "wiki": "Memorial Irmã Dulce",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "7fa43707-3afb-5ef8-9933-7ade76a315e5",
+    "name": "Largo de Santana",
+    "region": "Rio Vermelho",
+    "category": "Cultura e passeios",
+    "wiki": "Largo de Santana (Salvador)",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "8033c1d8-951f-5641-bf3a-307322baecc2",
+    "name": "Largo da Mariquita",
+    "region": "Rio Vermelho",
+    "category": "Cultura e passeios",
+    "wiki": "Largo da Mariquita",
+    "source": "https://www.salvadordabahia.com/categoria-experiencias/pontos-turisticos/"
+  },
+  {
+    "id": "5f5a5dd7-0f30-5685-86fa-281f0bf9a473",
+    "name": "Ilha dos Frades",
+    "region": "Ilha dos Frades",
+    "category": "Ilhas",
+    "wiki": "Ilha dos Frades",
+    "source": "https://www.salvadordabahia.com/nossas-listas/10-experiencias-no-suburbio-de-salvador-que-voce-precisa-conhecer/"
+  },
+  {
+    "id": "d4560583-b96c-5af8-92e9-b95913904caa",
+    "name": "Ilha de Maré",
+    "region": "Ilha de Maré",
+    "category": "Ilhas",
+    "wiki": "Ilha de Maré",
+    "source": "https://www.salvadordabahia.com/nossas-listas/10-experiencias-no-suburbio-de-salvador-que-voce-precisa-conhecer/"
+  },
+  {
+    "id": "63ec046f-26ce-5a93-a8c9-5dd6bef36929",
+    "name": "Ilha de Bom Jesus dos Passos",
+    "region": "Ilha de Bom Jesus dos Passos",
+    "category": "Ilhas",
+    "wiki": "Ilha de Bom Jesus dos Passos",
+    "source": "https://www.salvadordabahia.com/nossas-listas/10-experiencias-no-suburbio-de-salvador-que-voce-precisa-conhecer/"
+  }
+]
