@@ -94,13 +94,13 @@ function Preview() {
             <Card className="flex items-center gap-3"><Spinner className="text-primary" /> Gerando prévia…</Card>
           )}
           {status === "ready" ? (
-            <Card><h2 className="mb-3 text-lg font-bold">Destaques do roteiro gerado por IA</h2>
+            <Card><h2 className="mb-3 text-lg font-bold">Destaques do roteiro personalizado</h2>
               <ul className="space-y-2">{preview.map(d=><li key={d.day}><b>Dia {d.day}</b> — {d.title}</li>)}</ul>
-              <p className="mt-3 text-xs text-muted-foreground">Sugestões geradas por IA; confirme horários, preços e condições locais. O roteiro detalhado está reservado ao pagamento.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Sugestões geradas por IA ou planejamento local; confirme horários, preços e condições locais. O roteiro detalhado está reservado ao pagamento.</p>
             </Card>
           ) : status !== "loading" && (
             <Card>
-              <h2 className="text-lg font-bold">Gerar prévia com IA</h2>
+              <h2 className="text-lg font-bold">Gerar prévia personalizada</h2>
               <p className="mt-2 text-sm text-muted-foreground">{user ? "Gere os destaques gratuitamente antes de comprar." : "Entre na sua conta para gerar a prévia gratuitamente."} As preferências de viagem selecionadas serão enviadas ao Gemini (Google), que pode usá-las para melhorar seus serviços no plano gratuito. Não inclua informações pessoais ou sensíveis.</p>
               {status === "error" && <p role="alert" className="mt-3 text-sm text-destructive">{msg}</p>}
               {user && <button type="button" disabled={save.state !== "saved"} onClick={() => void runGeneration()} className={`${btn.gold} mt-4 w-full`}><Icon name="auto_awesome"/> {status === "error" ? "Tentar novamente" : "Gerar prévia gratuita"}</button>}

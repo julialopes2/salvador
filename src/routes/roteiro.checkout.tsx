@@ -72,13 +72,13 @@ function Checkout() {
               <span className="grid size-11 place-items-center rounded-2xl bg-secondary-deep text-secondary-foreground"><Icon name="payments" /></span>
               <div><h2 className="font-bold">Mercado Pago</h2><p className="text-sm text-muted-foreground">Checkout protegido pelo provedor de pagamento</p></div>
             </div>
-            {mode==="test"?<PendingNotice title="Ambiente de teste">Nenhum valor real será cobrado. Use cartões de teste. O conteúdo comercial só é liberado após pagamento real.</PendingNotice>:mode==="live"?<div className="rounded-xl border p-3 text-sm font-semibold">Pagamento real de R$ 1,00, uma única vez. Confirme apenas se deseja comprar.</div>:mode==="disabled"?<PendingNotice title="Pagamento em validação">Os recursos gratuitos continuam disponíveis. A compra será habilitada após validação do provedor.</PendingNotice>:<p role="status">Consultando ambiente de pagamento…</p>}
+            {mode==="test"?<PendingNotice title="Ambiente de teste">Use exclusivamente a conta de comprador de teste e saldo fictício. O acesso de demonstração não equivale à compra comercial.</PendingNotice>:mode==="live"?<div className="rounded-xl border p-3 text-sm font-semibold">Pagamento real de R$ 1,00, uma única vez. Confirme apenas se deseja comprar.</div>:mode==="disabled"?<PendingNotice title="Pagamento em validação">Os recursos gratuitos continuam disponíveis. A compra será habilitada após validação do provedor.</PendingNotice>:<p role="status">Consultando ambiente de pagamento…</p>}
             {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
             <button type="button" disabled={loading || !id || !mode || mode==="disabled"} onClick={() => id && mode && mode!=="disabled" && void run(() => paymentService.createCheckout(id,mode), setSession)} className={`${btn.primary} mt-4 w-full`}>
               {loading ? <Spinner /> : <Icon name="payments" />} {session ? "Consultar checkout" : (mode==="live"?"Preparar pagamento real de ":"Preparar checkout de teste de ") + formatBRL(ITINERARY_PRICE_CENTS)}
             </button>
-            {session && <a href={session.checkoutUrl} target="_blank" rel="noopener noreferrer" className={`${btn.primary} mt-2 w-full`}>Abrir Mercado Pago em nova aba <Icon name="open_in_new" /></a>}
-            {session && <p className="mt-2 text-xs text-muted-foreground">Após concluir o checkout, retorne a esta aba e clique em verificar pagamento.</p>}
+            {session && <a href={session.checkoutUrl} rel="noopener noreferrer" className={`${btn.primary} mt-2 w-full`}>Abrir Mercado Pago <Icon name="open_in_new" /></a>}
+            {session && <p className="mt-2 text-xs text-muted-foreground">Após concluir o checkout, retorne ao Salvador Connect para confirmação automática.</p>}
             {id && <Link to="/roteiro/confirmacao" search={{ id }} className={`${btn.ghost} mt-2 w-full`}>Já paguei — verificar pagamento</Link>}
             <p className="mt-3 text-xs text-muted-foreground">A liberação acontece somente após a confirmação do pagamento pelo gateway. Nenhum pagamento é aprovado por simulação.</p>
           </Card>

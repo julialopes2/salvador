@@ -39,7 +39,7 @@ export function createOrder(reference: string) {
 export function getOrder(id: string) { return request(`/${encodeURIComponent(id)}`); }
 
 export type PaymentMode = "test" | "live";
-export function paymentMode(): PaymentMode | "disabled" { const mode=process.env["MERCADO_PAGO_MODE"]; return mode === "test" && process.env["MERCADO_PAGO_PREFERENCES_TEST_ACCESS_TOKEN"]?.trim() ? "test" : "disabled"; }
+export function paymentMode(): PaymentMode | "disabled" { const mode=process.env["MERCADO_PAGO_MODE"]; return mode === "live" && process.env["MERCADO_PAGO_PREFERENCES_LIVE_ACCESS_TOKEN"]?.trim() && process.env["MERCADO_PAGO_PREFERENCES_LIVE_ACCESS_TOKEN"]?.trim() !== process.env["MERCADO_PAGO_PREFERENCES_TEST_ACCESS_TOKEN"]?.trim() ? "live" : mode === "test" && process.env["MERCADO_PAGO_PREFERENCES_TEST_ACCESS_TOKEN"]?.trim() ? "test" : "disabled"; }
 export function providerFor(mode: PaymentMode) { return mode === "live" ? "mercado_pago_live" : "mercado_pago_pref_test"; }
 export function validateOrder(order: MPOrder, reference: string, mode: PaymentMode, expectedId?: string) {
   if (!(mode === "test" ? /^ORDTST[A-Za-z0-9]+$/.test(order.id) : /^ORD(?!TST)[A-Za-z0-9]+$/.test(order.id)) || (expectedId && order.id !== expectedId) || order.external_reference !== reference || order.currency !== "BRL" || Number(order.total_amount) !== 1) {
@@ -69,9 +69,10 @@ const preferenceSchema = z.object({
   })),
 });
 
-async function preferencesRequest(path: string, init: RequestInit = {}) {
-  const token = process.env["MERCADO_PAGO_PREFERENCES_TEST_ACCESS_TOKEN"]?.trim();
-  if (!token || paymentMode() !== "test") {
+export async function preferencesRequest(path: string, init: RequestInit = {}) {
+  const mode = paymentMode();
+  const token = (mode === "live" ? process.env["MERCADO_PAGO_PREFERENCES_LIVE_ACCESS_TOKEN"] : process.env["MERCADO_PAGO_PREFERENCES_TEST_ACCESS_TOKEN"])?.trim();
+  if (!token || mode === "disabled") {
     throw new Error("Ambiente de teste nao configurado.");
   }
   const r = await fetch(`https://api.mercadopago.com${path}`, {
@@ -85,7 +86,11 @@ async function preferencesRequest(path: string, init: RequestInit = {}) {
     signal: AbortSignal.timeout(20000),
   });
   if (!r.ok) {
-    throw new Error(`Mercado Pago: HTTP ${r.status}`);
+    const stage = path.startsWith("/checkout/preferences") ? (init.method === "POST" ? "criar preferência" : "consultar preferência") : path.includes("/search?") ? "pesquisar pagamento" : "consultar pagamento";
+    const body = await r.json().catch(() => ({}));
+    const code = String(body.code || body.error || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0,80);
+    console.error("[Mercado Pago]",stage,r.status,code,r.headers.get("x-request-id"));
+    throw new Error(`Mercado Pago: ${stage} — HTTP ${r.status}${code ? ` (${code})` : ""}.`);
   }
   return r.json();
 }
@@ -112,6 +117,7 @@ export async function createPreference(reference: string, itineraryId: string) {
           failure: `${base}/roteiro/checkout?id=${id}`,
         },
         auto_return: "approved",
+        ...(process.env["MERCADO_PAGO_WEBHOOK_SECRET"]?.trim() ? { notification_url: `${base}/api/mercado-pago/webhook?source_news=webhooks` } : {}),
       }),
     }
   ));
@@ -153,7 +159,8 @@ export function preferenceCheckoutUrl(
 
 export async function confirmedPreferencePayment(
   pref: z.infer<typeof preferenceSchema>,
-  reference: string
+  reference: string,
+  returnedId?: string
 ) {
   validatePreference(pref, reference);
 
@@ -164,7 +171,7 @@ export async function confirmedPreferencePayment(
     limit: "50",
   });
 
-  const result = await preferencesRequest(
+  const result = returnedId ? {results:[{id:returnedId,status:"approved"}]} : await preferencesRequest(
     `/v1/payments/search?${query}`
   );
 
@@ -180,15 +187,17 @@ export async function confirmedPreferencePayment(
     );
 
     if (
+      String(payment.id) === String(candidate.id) &&
       payment.external_reference === reference &&
       payment.collector_id === pref.collector_id &&
       payment.status === "approved" &&
       payment.status_detail === "accredited" &&
       payment.transaction_amount === 1 &&
       payment.currency_id === "BRL" &&
+      (paymentMode() !== "live" || payment.live_mode === true) &&
       Number(payment.transaction_amount_refunded ?? 0) === 0
-    ) return true;
+    ) return String(payment.id);
   }
 
-  return false;
+  return null;
 }

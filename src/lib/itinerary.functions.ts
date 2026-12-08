@@ -54,14 +54,13 @@ export const generateItineraryPreview = createServerFn({ method: "POST" })
     if (!row.preferences_id) return { ok: false as const, message: "Preferências não encontradas. Crie outro roteiro." };
     const { data: prefs, error: prefsError } = await context.supabase.from("travel_preferences").select("*").eq("id",row.preferences_id).eq("user_id",context.userId).maybeSingle();
     if (prefsError || !prefs) return { ok: false as const, message: "Preferências não encontradas." };
-    if (!process.env["GEMINI_API_KEY"]) return { ok: false as const, message: "Configure GEMINI_API_KEY no servidor." };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: claimed, error: claimError } = await supabaseAdmin.rpc("sc_claim_ai_generation", { p_itinerary: row.id, p_user: context.userId });
     if (claimError) { console.error("[AI] Falha ao reservar geração", claimError.code); return { ok: false as const, message: "Não foi possível reservar a geração. Verifique o SQL de integração." }; }
-    if (claimed !== "ok") return { ok: false as const, message: claimed === "limit" ? "Limite diário de gerações atingido. Tente amanhã." : "Roteiro em processamento ou já gerado. Atualize a página e tente novamente." };
+    if (claimed !== "ok" && claimed !== "limit") return { ok: false as const, message: claimed === "limit" ? "Limite diário de gerações atingido. Tente amanhã." : "Roteiro em processamento ou já gerado. Atualize a página e tente novamente." };
     try {
       const { generateItinerary } = await import("./gemini.server");
-      const result = await generateItinerary(prefs);
+      const result = await generateItinerary(prefs, claimed === "limit");
       const { error: contentError } = await supabaseAdmin.from("itinerary_contents").upsert({ itinerary_id: row.id, full_content: result.content, cost_estimate: { total_brl: result.total, estimated: true } }, { onConflict: "itinerary_id" });
       if (contentError) throw new Error("Não foi possível gravar o conteúdo do roteiro.");
       const { error: updateError } = await supabaseAdmin.from("itineraries").update({ preview_content: result.preview, generation_status: "awaiting_payment" }).eq("id",row.id).eq("user_id",context.userId);

@@ -1,3 +1,4 @@
+import { getUnlockedContent } from "../payment.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { notConfigured, type ServiceResult } from "./types";
 import type { ItineraryPreferences } from "../itinerary-schema";
@@ -5,7 +6,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 export type ItineraryDay = { day: number; title: string; stops: { time: string; place: string; note: string; cost_brl?: number }[] };
 export type ItineraryRow = Pick<Database["public"]["Tables"]["itineraries"]["Row"], "id" | "title" | "generation_status" | "created_at" | "preferences_id"> & { preview_content?: Database["public"]["Tables"]["itineraries"]["Row"]["preview_content"] };
-export type FullContent = { days: ItineraryDay[] };
+export type FullContent = { days: ItineraryDay[]; demo?: boolean };
 
 export const GENERATION_LABEL: Record<ItineraryRow["generation_status"], string> = {
   awaiting_payment: "Aguardando pagamento",
@@ -61,9 +62,10 @@ export const itineraryService = {
 
   /** O banco só devolve o conteúdo ao dono com pagamento confirmado (RLS). */
   async getFullContent(id: string): Promise<ServiceResult<FullContent | null>> {
-    const { data, error } = await supabase.from("itinerary_contents").select("full_content").eq("itinerary_id", id).maybeSingle();
-    if (error) return { ok: false, reason: "error", message: "Não foi possível carregar o conteúdo." };
-    return { ok: true, data: (data?.full_content as FullContent | undefined) ?? null };
+    try {
+      const r=await getUnlockedContent({data:{itineraryId:id}});
+      return r.ok ? {ok:true,data:r.data ? {...(r.data as FullContent),demo: "demo" in r && r.demo === true} : null} : r;
+    } catch { return {ok:false,reason:"error",message:"Não foi possível carregar o roteiro."}; }
   },
 };
 

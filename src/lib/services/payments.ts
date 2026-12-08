@@ -19,8 +19,8 @@ export const paymentService = {
   async createCheckout(draftId: string, mode: PaymentMode = "test"): Promise<ServiceResult<CheckoutSession>> {
     try { return await startPayment({data:{itineraryId:draftId,mode}}); } catch { return {ok:false,reason:"error",message:"Não foi possível iniciar o checkout."}; }
   },
-  async verify(itineraryId: string): Promise<ServiceResult<PaymentStatus | null>> {
-    try { return await checkPayment({data:{itineraryId}}); } catch { return {ok:false,reason:"error",message:"Não foi possível verificar o pagamento."}; }
+  async verify(itineraryId: string, paymentId?: string): Promise<ServiceResult<PaymentStatus | null>> {
+    try { return await checkPayment({data:{itineraryId,...(paymentId ? {paymentId} : {})}}); } catch { return {ok:false,reason:"error",message:"Não foi possível verificar o pagamento."}; }
   },
   /** Lê o status gravado pelo servidor. O navegador não pode escrever em payments. */
   async getStatusForItinerary(itineraryId: string): Promise<ServiceResult<PaymentStatus | null>> {

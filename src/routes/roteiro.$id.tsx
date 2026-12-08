@@ -7,7 +7,7 @@ import { Badge, Card, PageTitle, Spinner, btn } from "@/components/sc/ui";
 import { useAuth } from "@/hooks/use-auth";
 import { isUuid } from "@/lib/search";
 import { GENERATION_LABEL, itineraryService, type FullContent, type ItineraryRow } from "@/lib/services/itinerary";
-import { canUnlockItinerary, paymentService } from "@/lib/services/payments";
+
 import { pageHead } from "@/lib/seo";
 import { PlacePhoto } from "@/components/sc/PlacePhoto";
 
@@ -33,10 +33,9 @@ function FullItinerary() {
       const r = await itineraryService.get(id);
       if (!r.ok) return setS({ loading: false, row: null, content: null, paid: false, msg: r.message });
       if (!r.data) return setS({ loading: false, row: null, content: null, paid: false, msg: "" });
-      const pay = await paymentService.getStatusForItinerary(id);
-      const paid = pay.ok && canUnlockItinerary(pay.data);
-      const c = paid ? await itineraryService.getFullContent(id) : null;
-      setS({ loading: false, row: r.data, content: c && c.ok ? c.data : null, paid, msg: "" });
+      const c = await itineraryService.getFullContent(id);
+      const paid = c.ok && !!c.data;
+      setS({ loading: false, row: r.data, content: c && c.ok ? c.data : null, paid, msg: c.ok ? "" : c.message });
     })();
   }, [user, id]);
 
@@ -58,7 +57,8 @@ function FullItinerary() {
         </Card>
       ) : s.paid && s.content ? (
         <div className="space-y-4">
-          <Card><h2 className="font-bold">Estimativa de gastos para o grupo</h2><p className="text-xl font-bold">{s.content.days.reduce((sum,d)=>sum+d.stops.reduce((a,st)=>a+(st.cost_brl??0),0),0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}</p><p className="text-xs text-muted-foreground">Estimativas da IA; confirme preços, horários e condições. Não há garantia de segurança.</p></Card>
+          {s.content.demo && <Card><p className="font-bold">Demonstração — pagamento de teste confirmado</p><p className="text-sm">Este acesso não representa uma compra comercial.</p></Card>}
+          <Card><h2 className="font-bold">Estimativa de gastos para o grupo</h2><p className="text-xl font-bold">{s.content.days.reduce((sum,d)=>sum+d.stops.reduce((a,st)=>a+(st.cost_brl??0),0),0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}</p><p className="text-xs text-muted-foreground">Estimativas de planejamento; confirme preços, horários e condições. Não há garantia de segurança.</p></Card>
           {s.content.days.map((d) => (
             <Card key={d.day}>
               <h2 className="text-lg font-bold">Dia {d.day} · {d.title}</h2>
@@ -75,6 +75,7 @@ function FullItinerary() {
               ? "Pagamento confirmado. O conteúdo ainda não está disponível."
               : "O roteiro completo só é liberado depois da confirmação real do pagamento de R$ 1,00."}
           </p>
+          {s.msg && <p role="alert" className="text-destructive">{s.msg}</p>}
           {!s.paid && (
             <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
               {s.row.preview_content ? <Link to="/roteiro/checkout" search={{ id: s.row.id }} className={btn.primary}>Ir para o pagamento</Link> : <Link to="/roteiro/novo" className={btn.primary}>Criar roteiro com IA</Link>}

@@ -11,7 +11,7 @@ services:
       - key: HOST
         value: 0.0.0.0
       - key: MERCADO_PAGO_MODE
-        value: disabled
+        sync: false
       - key: VITE_SUPABASE_URL
         sync: false
       - key: VITE_SUPABASE_PUBLISHABLE_KEY
