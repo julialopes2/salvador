@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build:public": "vite build --config vite.production.config.ts",
+    "build:public": "vite build --app --config vite.production.config.ts --mode production && node scripts/fix-production-manifest.mjs",
     "start": "node .output/server/index.mjs"
   },
   "overrides": {
