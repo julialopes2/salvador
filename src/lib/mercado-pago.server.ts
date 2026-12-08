@@ -80,7 +80,10 @@ export async function preferencesRequest(path: string, init: RequestInit = {}) {
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
-      Accept: "application/json",
+      ...(mode === "test" && path === "/checkout/preferences"
+          && init.method === "POST"
+          ? {}
+          : { Accept: "application/json" }),
       ...init.headers,
     },
     signal: AbortSignal.timeout(20000),
@@ -88,7 +91,7 @@ export async function preferencesRequest(path: string, init: RequestInit = {}) {
   if (!r.ok) {
     const stage = path.startsWith("/checkout/preferences") ? (init.method === "POST" ? "criar preferência" : "consultar preferência") : path.includes("/search?") ? "pesquisar pagamento" : "consultar pagamento";
     const body = await r.json().catch(() => ({}));
-    const code = String(body.code || body.error || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0,80);
+    const code = String(body?.code || body?.error || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0,80);
     console.error("[Mercado Pago]",stage,r.status,code,r.headers.get("x-request-id"));
     throw new Error(`Mercado Pago: ${stage} — HTTP ${r.status}${code ? ` (${code})` : ""}.`);
   }
@@ -96,6 +99,28 @@ export async function preferencesRequest(path: string, init: RequestInit = {}) {
 }
 
 export async function createPreference(reference: string, itineraryId: string) {
+
+  // CHECKOUT ORIGINAL DE TESTE
+  // Mesmo formato da requisicao aprovada anteriormente.
+  if (paymentMode() === "test") {
+    return preferenceSchema.parse(
+      await preferencesRequest("/checkout/preferences", {
+        method: "POST",
+        body: JSON.stringify({
+          items: [{
+            id: "roteiro-teste",
+            title: "Salvador Connect - Roteiro",
+            quantity: 1,
+            currency_id: "BRL",
+            unit_price: 1.00
+          }],
+          external_reference: reference
+        })
+      })
+    );
+  }
+
+
   const base = "https://salvador-connect.onrender.com";
   const id = encodeURIComponent(itineraryId);
 
